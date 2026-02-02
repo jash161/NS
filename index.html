@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Be My Valentine</title>
+<style>
+  body, html {
+    margin: 0; padding: 0;
+    height: 100vh;
+    font-family: 'Comic Sans MS', cursive;
+    overflow: hidden;
+    background: linear-gradient(to bottom, #ff7f9c, #ff4d6d);
+    background-size: 100% 100%;
+    animation: darken 6s ease forwards;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  @keyframes darken {
+    0% {
+      background: linear-gradient(to bottom, #ff7f9c, #ff4d6d);
+    }
+    100% {
+      background: linear-gradient(to bottom, #ff4d6d, #ff3850);
+    }
+  }
+
+  h1.title {
+    position: absolute;
+    top: 8%;
+    width: 100%;
+    text-align: center;
+    color: white;
+    font-size: 2.6rem;
+    text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.3);
+  }
+
+  button {
+    padding: 15px 30px;
+    font-size: 20px;
+    border: none;
+    cursor: pointer;
+    position: absolute;
+    border-radius: 50px;
+    transition: transform 0.1s;
+  }
+
+  #yes {
+    background-color: #38b000;
+    color: white;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%) scale(1);
+    transform-origin: center;
+  }
+
+  #no {
+    background-color: #ff4d4d;
+    color: white;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+  }
+
+  #no:hover {
+    transform: scale(1.1);
+  }
+
+  /* Result styles from the test page */
+  .result {
+    max-width: 90vw;
+    color: white;
+    text-align: center;
+  }
+
+  .result h1 {
+    font-size: 4rem;
+    margin-bottom: 1rem;
+    font-weight: bold;
+  }
+
+  .result h2 {
+    font-size: 2.4rem;
+    margin-bottom: 1rem;
+  }
+
+  .result p {
+    font-size: 1.6rem;
+  }
+
+  .heart {
+    position: fixed;
+    pointer-events: none;
+    animation: floatUp 4s linear infinite;
+  }
+
+  @keyframes floatUp {
+    from {
+      transform: translateY(0);
+      opacity: 1;
+    }
+    to {
+      transform: translateY(-100vh);
+      opacity: 0;
+    }
+  }
+</style>
+</head>
+
+<body>
+<h1 class="title">Nancu, Will you be my Valentine? 💖</h1>
+<button id="yes">YESSSSS 💘</button>
+<button id="no">NO</button>
+
+<script>
+  const noBtn = document.getElementById('no');
+  const yesBtn = document.getElementById('yes');
+
+  let yesScale = 1;
+
+  function placeNoRandom() {
+    const padding = 20;
+    const maxX = window.innerWidth - noBtn.offsetWidth - padding;
+    const maxY = window.innerHeight - noBtn.offsetHeight - padding;
+
+    noBtn.style.left = Math.random() * maxX + 'px';
+    noBtn.style.top = Math.random() * maxY + 'px';
+  }
+
+  placeNoRandom();
+
+  function moveNoRandom() {
+    placeNoRandom();
+    noBtn.style.transform = `rotate(${Math.random() * 360}deg)`;
+
+    yesScale += 0.15;
+    yesBtn.style.transform = `translate(-50%, -50%) scale(${yesScale})`;
+  }
+
+  ['mouseover', 'mouseenter', 'touchstart', 'click'].forEach(evt =>
+    noBtn.addEventListener(evt, moveNoRandom)
+  );
+
+  yesBtn.addEventListener('click', () => {
+    document.body.innerHTML = `
+      <div class="result">
+        <h1>UUUUMMMMMMMAAAAAAHHHHH💞</h1>
+        <h2>I LOVEEE YOUUUUU THEEE MOSSTTTT 💖</h2>
+        <p>PATTII 🥰</p>
+      </div>
+    `;
+    setInterval(makeHeart, 250);
+  });
+
+  function makeHeart() {
+    const heart = document.createElement('div');
+    heart.className = 'heart';
+    heart.innerHTML = '💖';
+    heart.style.left = Math.random() * 100 + 'vw';
+    heart.style.bottom = '0';
+    heart.style.fontSize = Math.random() * 20 + 20 + 'px';
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 4000);
+  }
+</script>
+</body>
+</html>
